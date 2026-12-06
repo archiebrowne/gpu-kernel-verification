@@ -1,0 +1,167 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "x",
+      "op": "placeholder",
+      "target": "x",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128,
+          32768
+        ],
+        "stride": [
+          32768,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        }
+      ],
+      "id": 1,
+      "kwargs": {},
+      "module": {
+        "attrs": {
+          "in_features": 32768,
+          "out_features": 32768
+        },
+        "buffers": {},
+        "class": "torch.nn.modules.linear.Linear",
+        "params": {
+          "bias": [
+            32768
+          ],
+          "weight": [
+            32768,
+            32768
+          ]
+        }
+      },
+      "name": "matmul",
+      "op": "call_module",
+      "target": "matmul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128,
+          32768
+        ],
+        "stride": [
+          32768,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {},
+      "name": "sigmoid",
+      "op": "call_function",
+      "target": "torch.sigmoid",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128,
+          32768
+        ],
+        "stride": [
+          32768,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 1
+        },
+        {
+          "$node": 2
+        }
+      ],
+      "id": 3,
+      "kwargs": {},
+      "name": "mul",
+      "op": "call_function",
+      "target": "operator.mul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128,
+          32768
+        ],
+        "stride": [
+          32768,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 3
+        },
+        2.0
+      ],
+      "id": 4,
+      "kwargs": {},
+      "name": "mul_1",
+      "op": "call_function",
+      "target": "operator.mul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128,
+          32768
+        ],
+        "stride": [
+          32768,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 4
+        }
+      ],
+      "id": 5,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          128,
+          32768
+        ],
+        "stride": [
+          32768,
+          1
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    5
+  ]
+}

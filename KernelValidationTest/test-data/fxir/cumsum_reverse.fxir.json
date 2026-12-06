@@ -1,0 +1,127 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "x",
+      "op": "placeholder",
+      "target": "x",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        },
+        1
+      ],
+      "id": 1,
+      "kwargs": {},
+      "name": "flip",
+      "op": "call_method",
+      "target": "Tensor.flip",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {
+        "dim": 1
+      },
+      "name": "cumsum",
+      "op": "call_function",
+      "target": "torch.cumsum",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 2
+        },
+        1
+      ],
+      "id": 3,
+      "kwargs": {},
+      "name": "flip_1",
+      "op": "call_method",
+      "target": "Tensor.flip",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 3
+        }
+      ],
+      "id": 4,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          2,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    4
+  ]
+}

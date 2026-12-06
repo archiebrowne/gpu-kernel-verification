@@ -1,0 +1,19 @@
+/-
+Copyright (c) 2026 TorchLean
+Released under MIT license as described in the file LICENSE.
+Authors: TorchLean Team
+-/
+
+module
+
+-- shake: keep-all
+
+public import NN.API.Seeded
+public import NN.API.Neural.Execution
+public import NN.API.Neural.Summary
+
+/-!
+# Neural Networks
+
+Shape-typed layers, model builders, parameter packs, summaries, and typed graph execution.
+-/

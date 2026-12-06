@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [],
+  "permission": {
+    "bash": "deny",
+    "webfetch": "deny",
+    "edit": "deny",
+    "external_directory": "deny"
+  },
+  "tools": {
+    "bash": false,
+    "webfetch": false,
+    "websearch": false,
+    "task": false
+  }
+}

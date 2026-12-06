@@ -1,0 +1,156 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "x",
+      "op": "placeholder",
+      "target": "x",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        },
+        0,
+        1
+      ],
+      "id": 1,
+      "kwargs": {},
+      "name": "transpose",
+      "op": "call_method",
+      "target": "Tensor.transpose",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          16,
+          8
+        ],
+        "stride": [
+          1,
+          16
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        },
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {},
+      "name": "matmul",
+      "op": "call_function",
+      "target": "torch.matmul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          8
+        ],
+        "stride": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 2
+        }
+      ],
+      "id": 3,
+      "kwargs": {
+        "dim": -1
+      },
+      "name": "softmax",
+      "op": "call_function",
+      "target": "torch.softmax",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          8
+        ],
+        "stride": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 3
+        },
+        {
+          "$node": 0
+        }
+      ],
+      "id": 4,
+      "kwargs": {},
+      "name": "matmul_1",
+      "op": "call_function",
+      "target": "torch.matmul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 4
+        }
+      ],
+      "id": 5,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          8,
+          16
+        ],
+        "stride": [
+          16,
+          1
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    5
+  ]
+}

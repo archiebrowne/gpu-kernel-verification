@@ -1,0 +1,19 @@
+{
+  "problem": "32_HardTanh",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S32_HardTanh",
+  "namespace": "KVSpec.L1.S32_HardTanh",
+  "spec": "KVSpec.L1.S32_HardTanh.spec",
+  "valid": null,
+  "shape": [
+    4096,
+    393216
+  ],
+  "op_chain": [
+    "hardtanh"
+  ],
+  "fxir_artifact": "KernelBenchIR/level1/32_HardTanh.fxir.json",
+  "fxir_sha256": "962e0030fcbb94025da66c35eaccf60f313fdf327b66af10201a4f87fffc695b",
+  "gen_version": 7,
+  "generated_by": "scripts/generate-spec-module.py"
+}

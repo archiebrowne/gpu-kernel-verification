@@ -1,0 +1,40 @@
+{
+  "problem": "9_Matmul_Subtract_Multiply_ReLU",
+  "level": 2,
+  "module": "KernelValidationSpecs.Level2.S9_Matmul_Subtract_Multiply_ReLU",
+  "namespace": "KVSpec.L2.S9_Matmul_Subtract_Multiply_ReLU",
+  "spec": null,
+  "valid": null,
+  "shape": [
+    1024,
+    8192
+  ],
+  "op_chain": [
+    "linear+elementwise"
+  ],
+  "fxir_artifact": "KernelBenchIR/level2/9_Matmul_Subtract_Multiply_ReLU.fxir.json",
+  "fxir_sha256": "a4e17ffa0f4538a774f39e394ec9b684bcc86d5a7be84ec31d8b07142b3ed70f",
+  "gen_version": 7,
+  "generated_by": "scripts/generate-spec-module.py",
+  "spec_kind": "linear_elementwise",
+  "dims": {
+    "batch": 1024,
+    "in_features": 8192,
+    "out_features": 8192
+  },
+  "reference": "KVSpec.L2.S9_Matmul_Subtract_Multiply_ReLU.reference",
+  "parameters": [
+    "W",
+    "bg"
+  ],
+  "kernel_contract": {
+    "spec_indexed": "KVSpec.L2.S9_Matmul_Subtract_Multiply_ReLU.specAt __IN0__ __IN1__ __IN2__",
+    "bound": "(1024 * 8192)",
+    "binds": [
+      "__NAT0__ = 1024",
+      "__NAT1__ = 8192",
+      "__NAT2__ = 8192"
+    ],
+    "signature_convention": "kernel(const float* x, const float* W, const float* b, float* out, int M, int N, int K) \u2014 inputs: x (M*K row-major), W (N*K row-major; PyTorch [out,in] layout), b (N), then attr constants in node-id order; output out (M*N); dims declared in order M=1024 (batch), N=8192 (out_features), K=8192 (in_features)"
+  }
+}

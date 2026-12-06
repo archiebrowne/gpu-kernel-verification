@@ -1,0 +1,40 @@
+{
+  "problem": "38_L1Norm_",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S38_L1Norm_",
+  "namespace": "KVSpec.L1.S38_L1Norm_",
+  "reference": "KVSpec.L1.S38_L1Norm_.reference",
+  "valid": null,
+  "shape": [
+    32768,
+    65535
+  ],
+  "op_chain": [
+    "abs",
+    "reduce_mean(axis=1)",
+    "reshape",
+    "inv",
+    "broadcast",
+    "mul_elem"
+  ],
+  "spec_kind": "rowwise_reduction",
+  "kernel_contract": {
+    "spec_indexed": "KVSpec.L1.S38_L1Norm_.specAt __IN0__",
+    "bound": "(32768 * 65535)",
+    "binds": [
+      "__NAT0__ = 32768",
+      "__NAT1__ = 65535"
+    ],
+    "signature_convention": "l1_normalize(const float* x, float* out, int M, int N) \u2014 input x then output out; integer dims declared in order M=32768 (rows), N=65535 (row length; out = x / mean(|x|) per row)"
+  },
+  "risky_shape_note": "x / mean(|x|, dim=1, keepdim): rowwise mean then broadcast normalize (specAt_eq fold lemmas wired: semantic proofs achievable for the serial per-cell shape)",
+  "fxir_artifact": "KernelBenchIR/level1/38_L1Norm_.fxir.json",
+  "fxir_sha256": "fdf8a34640efa466a464bc0d6c7b862126806231cda5e17c279ded9c28466409",
+  "gen_version": null,
+  "generated_by": "hand-written (reduction family; no generator template yet)",
+  "dims": {
+    "m": 32768,
+    "n": 65535
+  },
+  "spec": null
+}

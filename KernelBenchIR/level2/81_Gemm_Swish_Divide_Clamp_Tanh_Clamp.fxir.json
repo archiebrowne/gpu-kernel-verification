@@ -1,0 +1,242 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "x",
+      "op": "placeholder",
+      "target": "x",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        }
+      ],
+      "id": 1,
+      "kwargs": {},
+      "module": {
+        "attrs": {
+          "in_features": 8192,
+          "out_features": 8192
+        },
+        "buffers": {},
+        "class": "torch.nn.modules.linear.Linear",
+        "params": {
+          "bias": [
+            8192
+          ],
+          "weight": [
+            8192,
+            8192
+          ]
+        }
+      },
+      "name": "gemm",
+      "op": "call_module",
+      "target": "gemm",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {},
+      "name": "sigmoid",
+      "op": "call_function",
+      "target": "torch.sigmoid",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 1
+        },
+        {
+          "$node": 2
+        }
+      ],
+      "id": 3,
+      "kwargs": {},
+      "name": "mul",
+      "op": "call_function",
+      "target": "operator.mul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 3
+        },
+        2.0
+      ],
+      "id": 4,
+      "kwargs": {},
+      "name": "truediv",
+      "op": "call_function",
+      "target": "operator.truediv",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 4
+        }
+      ],
+      "id": 5,
+      "kwargs": {
+        "max": 1.0,
+        "min": -1.0
+      },
+      "name": "clamp",
+      "op": "call_function",
+      "target": "torch.clamp",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 5
+        }
+      ],
+      "id": 6,
+      "kwargs": {},
+      "name": "tanh",
+      "op": "call_function",
+      "target": "torch.tanh",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 6
+        }
+      ],
+      "id": 7,
+      "kwargs": {
+        "max": 1.0,
+        "min": -1.0
+      },
+      "name": "clamp_1",
+      "op": "call_function",
+      "target": "torch.clamp",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 7
+        }
+      ],
+      "id": 8,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          1024,
+          8192
+        ],
+        "stride": [
+          8192,
+          1
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    8
+  ]
+}

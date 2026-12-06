@@ -1,0 +1,93 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0,
+    1
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "predictions",
+      "op": "placeholder",
+      "target": "predictions",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          3
+        ],
+        "stride": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "args": [],
+      "id": 1,
+      "kwargs": {},
+      "name": "targets",
+      "op": "placeholder",
+      "target": "targets",
+      "tensor_meta": {
+        "dtype": "torch.int64",
+        "shape": [
+          4
+        ],
+        "stride": [
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        },
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {
+        "ignore_index": -100,
+        "label_smoothing": 0.0,
+        "reduce": null,
+        "reduction": "mean",
+        "size_average": null,
+        "weight": null
+      },
+      "name": "cross_entropy",
+      "op": "call_function",
+      "target": "torch.nn.functional.cross_entropy",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [],
+        "stride": []
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 2
+        }
+      ],
+      "id": 3,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [],
+        "stride": []
+      }
+    }
+  ],
+  "outputs": [
+    3
+  ]
+}

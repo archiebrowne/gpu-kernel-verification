@@ -1,0 +1,18 @@
+**/.lake/**
+**/__pycache__/**
+cuda/.lake
+**/*.olean
+.venv/
+# fx IR artifacts are regenerable (scripts/analyze_kernelbench.py); the 30
+# campaign problems' artifacts are force-added so a fresh clone builds.
+KernelBenchIR/**
+
+# campaign artifacts (append-only experiment data; archived on disk, not in git)
+logging/
+cuda-kernels/
+KernelValidation/proving-environment/
+# transient round workspace (never holds archived data)
+.campaign/
+environments/
+# generated figures/tables (scripts/generate-plots.py)
+reports/

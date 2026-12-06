@@ -1,0 +1,21 @@
+{
+  "problem": "30_Softsign",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S30_Softsign",
+  "namespace": "KVSpec.L1.S30_Softsign",
+  "spec": "KVSpec.L1.S30_Softsign.spec",
+  "valid": null,
+  "shape": [
+    4096,
+    393216
+  ],
+  "op_chain": [
+    "torch.abs",
+    "operator.add",
+    "operator.truediv"
+  ],
+  "fxir_artifact": "KernelBenchIR/level1/30_Softsign.fxir.json",
+  "fxir_sha256": "b0c05566c4567dbc371a33fd8a81cf12595aa4a6b141551850e6e279df039899",
+  "gen_version": 7,
+  "generated_by": "scripts/generate-spec-module.py"
+}

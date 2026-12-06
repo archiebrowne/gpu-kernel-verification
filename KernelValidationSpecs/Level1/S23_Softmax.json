@@ -1,0 +1,35 @@
+{
+  "problem": "23_Softmax",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S23_Softmax",
+  "namespace": "KVSpec.L1.S23_Softmax",
+  "reference": "KVSpec.L1.S23_Softmax.reference",
+  "valid": null,
+  "shape": [
+    4096,
+    393216
+  ],
+  "op_chain": [
+    "softmax(axis=1)"
+  ],
+  "spec_kind": "rowwise_reduction",
+  "kernel_contract": {
+    "spec_indexed": "KVSpec.L1.S23_Softmax.specAt __IN0__",
+    "bound": "(4096 * 393216)",
+    "binds": [
+      "__NAT0__ = 4096",
+      "__NAT1__ = 393216"
+    ],
+    "signature_convention": "softmax(const float* x, float* out, int M, int N) \u2014 input x then output out; integer dims declared in order M=4096 (rows), N=393216 (row length; softmax normalizes each row)"
+  },
+  "risky_shape_note": "softmax along axis 1: every output needs its row max and row sum first (two rowwise reductions) (specAt_eq fold lemmas wired: semantic proofs achievable for the serial per-cell shape)",
+  "fxir_artifact": "KernelBenchIR/level1/23_Softmax.fxir.json",
+  "fxir_sha256": "772d2ff4cc93f54a3e296aa3f839cc6d816af2143f6d0150205e9f3055357971",
+  "gen_version": null,
+  "generated_by": "hand-written (reduction family; no generator template yet)",
+  "dims": {
+    "m": 4096,
+    "n": 393216
+  },
+  "spec": null
+}

@@ -1,0 +1,19 @@
+{
+  "problem": "31_ELU",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S31_ELU",
+  "namespace": "KVSpec.L1.S31_ELU",
+  "spec": "KVSpec.L1.S31_ELU.spec",
+  "valid": null,
+  "shape": [
+    4096,
+    393216
+  ],
+  "op_chain": [
+    "elu"
+  ],
+  "fxir_artifact": "KernelBenchIR/level1/31_ELU.fxir.json",
+  "fxir_sha256": "aa20ace46363923f7a32f5d40bbe698cd72432ce2a9ed4bd0f70ce9e409bae52",
+  "gen_version": 7,
+  "generated_by": "scripts/generate-spec-module.py"
+}

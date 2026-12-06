@@ -1,0 +1,19 @@
+{
+  "problem": "21_Sigmoid",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S21_Sigmoid",
+  "namespace": "KVSpec.L1.S21_Sigmoid",
+  "spec": "KVSpec.L1.S21_Sigmoid.spec",
+  "valid": null,
+  "shape": [
+    4096,
+    393216
+  ],
+  "op_chain": [
+    "sigmoid"
+  ],
+  "fxir_artifact": "KernelBenchIR/level1/21_Sigmoid.fxir.json",
+  "fxir_sha256": "b69bdc6b44b451938f9f729a46112caab7a86366cca16f615d3be033180c536c",
+  "gen_version": 7,
+  "generated_by": "scripts/generate-spec-module.py"
+}

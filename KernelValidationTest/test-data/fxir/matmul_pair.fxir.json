@@ -1,0 +1,100 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0,
+    1
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "a",
+      "op": "placeholder",
+      "target": "a",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          4
+        ],
+        "stride": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "args": [],
+      "id": 1,
+      "kwargs": {},
+      "name": "b",
+      "op": "placeholder",
+      "target": "b",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          4,
+          2
+        ],
+        "stride": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        },
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {},
+      "name": "matmul",
+      "op": "call_function",
+      "target": "torch.matmul",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 2
+        }
+      ],
+      "id": 3,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    3
+  ]
+}

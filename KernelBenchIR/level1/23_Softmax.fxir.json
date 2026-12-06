@@ -1,0 +1,79 @@
+{
+  "format": "kv.fxir.v1",
+  "inputs": [
+    0
+  ],
+  "model_class": "Model",
+  "nodes": [
+    {
+      "args": [],
+      "id": 0,
+      "kwargs": {},
+      "name": "x",
+      "op": "placeholder",
+      "target": "x",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          4096,
+          393216
+        ],
+        "stride": [
+          393216,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 0
+        }
+      ],
+      "id": 1,
+      "kwargs": {
+        "dim": 1
+      },
+      "name": "softmax",
+      "op": "call_function",
+      "target": "torch.softmax",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          4096,
+          393216
+        ],
+        "stride": [
+          393216,
+          1
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "$node": 1
+        }
+      ],
+      "id": 2,
+      "kwargs": {},
+      "name": "output",
+      "op": "output",
+      "target": "output",
+      "tensor_meta": {
+        "dtype": "torch.float32",
+        "shape": [
+          4096,
+          393216
+        ],
+        "stride": [
+          393216,
+          1
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    2
+  ]
+}

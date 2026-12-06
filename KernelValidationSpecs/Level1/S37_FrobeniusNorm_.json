@@ -1,0 +1,40 @@
+{
+  "problem": "37_FrobeniusNorm_",
+  "level": 1,
+  "module": "KernelValidationSpecs.Level1.S37_FrobeniusNorm_",
+  "namespace": "KVSpec.L1.S37_FrobeniusNorm_",
+  "reference": "KVSpec.L1.S37_FrobeniusNorm_.reference",
+  "valid": null,
+  "shape": [
+    112,
+    64,
+    512,
+    512
+  ],
+  "op_chain": [
+    "mul_elem",
+    "sum",
+    "sqrt",
+    "inv",
+    "broadcast",
+    "mul_elem"
+  ],
+  "spec_kind": "global_reduction",
+  "kernel_contract": {
+    "spec_indexed": "KVSpec.L1.S37_FrobeniusNorm_.specAt __IN0__",
+    "bound": "(112 * 64 * 512 * 512)",
+    "binds": [
+      "__NAT0__ = 1879048192"
+    ],
+    "signature_convention": "frobenius_normalize(const float* x, float* out, int N) \u2014 input x then output out; single integer N = 1879048192 (total elements; out = x / sqrt(sum over ALL elements of x^2), one global reduction)"
+  },
+  "risky_shape_note": "x / frobenius_norm(x): every output depends on ONE global sum over all elements (specAt_eq fold lemmas wired: semantic proofs achievable for the serial per-cell shape)",
+  "fxir_artifact": "KernelBenchIR/level1/37_FrobeniusNorm_.fxir.json",
+  "fxir_sha256": "3c3dedf2d7eaf1d1d7f39a09ba935bb146c2b61c2eb016052b1196f627e4bcdb",
+  "gen_version": null,
+  "generated_by": "hand-written (reduction family; no generator template yet)",
+  "dims": {
+    "total": 1879048192
+  },
+  "spec": null
+}
