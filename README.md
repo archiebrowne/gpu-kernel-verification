@@ -13,6 +13,8 @@ controller owns the whole workflow; models only ever write candidate kernels
 and repair proofs in caged workspaces. **See [CAMPAIGN.md](CAMPAIGN.md) for
 the trust architecture and the full campaign runbook.**
 
+![GPU kernel verification pipeline from a PyTorch specification through CUDA generation, Lean proofs, and VerCors safety checks](docs/pipeline.png)
+
 ## Requirements
 
 The campaign was run on Ubuntu (WSL works); macOS can build the Lean side but
