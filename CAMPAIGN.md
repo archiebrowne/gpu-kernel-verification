@@ -72,8 +72,10 @@ Problem selection: the campaign runs ONLY problems with **verified
 semantics and a wired kernel contract** — `prepare_problem` generates the
 spec module (`--indexed` families included) and skips, as
 `SPEC_UNAVAILABLE`, any problem whose sidecar `spec_kind` is outside the
-controller's `KERNEL_WIRED_SPEC_KINDS` (today: `elementwise`,
-`matmul_2d`, `linear_elementwise`).
+controller's `KERNEL_WIRED_SPEC_KINDS` (`elementwise`, `matmul_2d`,
+`linear_elementwise`, `rowwise_reduction`, `global_reduction`). The
+production launcher reads the fixed benchmark list in
+[scripts/production-problems.json](scripts/production-problems.json).
 
 Interpretable records: beside the authoritative `round.json`, every round
 writes a compact `summary.json` (kernel path, lean/vercors status,
@@ -195,7 +197,7 @@ scripts/                       campaign controller, gates, spec generator,
                                defs and translator docs; everything else,
                                and anything outside the repo, is denied)
 KernelBenchIR/                 fx IR artifacts (generated, gitignored)
-KernelValidationSpecs/         generated per-problem spec modules (Lean lib)
+KernelValidationSpecs/         handwritten reduction specs and locally generated specs
 KernelValidation/proving-environment/   generated round contracts (leaf
                                files, never package members)
 cuda-kernels/<model>/<exp>/    immutable archived candidates
@@ -203,7 +205,7 @@ logging/<model>/<exp>/         per-problem context, per-round records/logs,
                                and campaign.log: timestamped mirror of every
                                terminal progress line (appended across resumes)
 logging/ledger.jsonl           append-only campaign ledger
-figures/                       generate-plots.py output
+reports/                       generate-plots.py output
 tests/                         infrastructure self-tests + fixtures
 ```
 
@@ -232,8 +234,8 @@ archive-immutability rule takes precedence).
   `KernelValidation/SpecFusion.lean`'s induction lemmas. A wrong mirror
   fails a `rfl`/the build — nothing in Python is trusted.
 
-- **Two-input rank-2 matmul** (`MATMUL_TARGETS`; generated only under
-  `--indexed`, which the controller does NOT pass): the first multi-input
+- **Two-input rank-2 matmul** (`MATMUL_TARGETS`; the controller generates
+  these specs with `--indexed`): the first multi-input
   family, wired END TO END. `NN.IR.Semantics` reinstates the n-ary evaluator
   entry (`Graph.denoteWith`: the k-th `.input` node, in id order, reads
   `inputs[k]` — the `FxGraph.inputIds` convention; additive, `evalNode` and
@@ -270,8 +272,7 @@ archive-immutability rule takes precedence).
   `--spec-indexed "<ns>.specAt __IN0__ …"`. Signature convention: inputs
   x, W (N×K row-major, PyTorch [out,in] layout), b, then attr constants in
   node-id order; output; dims M (batch), N (out_features), K (in_features).
-  PROVER RECIPE (validated end to end, ~6s loom proof on 76_Gemm_Add_ReLU):
-  the matmul dotAcc invariants with `W[(c*K)+kk]! * x[(r*K)+kk]!` factors,
+  Use the matmul dotAcc invariants with `W[(c*K)+kk]! * x[(r*K)+kk]!` factors,
   plus — when the epilogue's activation form lacks a bridge — a helper lemma
   reusing the S19 bridges (`KernelValidationSpecs.*` imports are whitelisted
   in the helper library).

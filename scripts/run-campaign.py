@@ -278,6 +278,13 @@ class Campaign:
             return False, (f"spec module verified (spec_kind {kind}) but the "
                            "kernel-side contract wiring for this family is "
                            "pending; skipping")
+        # The prover may import ReLU bridges when repairing a linear epilogue.
+        # Prepare them even when the selected problems omit level 1.
+        if kind == "linear_elementwise":
+            relu = REPO / "KernelBench" / "level1" / "19_ReLU.py"
+            ok, detail = self.prepare_problem(1, relu)
+            if not ok:
+                return False, f"ReLU bridge preparation failed:\n{detail}"
         return True, "ok"
 
     # ---- per-problem helper lemma library ---------------------------------------

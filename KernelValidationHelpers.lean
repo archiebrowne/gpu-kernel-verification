@@ -11,7 +11,6 @@
 -/
 import Velvet.Std
 import KernelValidation.Intrinsics
-import KernelValidationSpecs.Level1.S2_Standard_matrix_multiplication_
 
--- Problem: level 1 / 2_Standard_matrix_multiplication_
+-- Problem: level - / (idle; reset at campaign end)
 -- Helper lemmas may be added below this line.

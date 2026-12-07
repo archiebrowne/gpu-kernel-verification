@@ -34,37 +34,30 @@ credentials for both **before** starting a run (`opencode auth login`, or the
 provider environment variables OpenCode supports):
 
 - `anthropic/claude-opus-5-fast` — requires an **Anthropic API key** with
-  access to Opus 5 (metered API). Our full 30-problem campaign cost roughly
-  **US\$220** of Anthropic API usage.
+  access to Opus 5 (metered API).
 - `openai/gpt-5.6-terra-fast` — requires **OpenAI access** to GPT-5.6 Terra,
-  either an API key or a subscription seat signed into OpenCode. Billed
-  through a seat, our campaign consumed tokens worth roughly US\$9 at list
-  rates.
+  either an API key or a subscription seat signed into OpenCode.
 
-No GPU is needed anywhere: every verification stage (CUDA import, Lean
-elaboration, Z3, VerCors) runs on CPU, and kernels are verified, never
-executed. Expect the full two-model campaign to take on the order of a day of
-wall-clock time (ours: ~14 h for GPT-5-fast over 131 rounds, ~9 h for
-Opus-5-fast over 102 rounds, on a single workstation).
+Every verification stage (CUDA import, Lean elaboration, Z3, VerCors) runs on
+CPU. The harness verifies the kernels without executing them.
 
 ## Setup
 
 ```bash
 bash scripts/setup-environment.sh    # Ubuntu/WSL: clang-17, JDK+VerCors on PATH, venv
 lake build                           # root Lean package (first build is long)
-lake build KernelValidationSpecs KernelValidationHelpers   # spec modules + helper lib
 bash tests/run-tests.sh              # infrastructure self-test, no model calls
 ```
 
-The 30 campaign problems' fx IR artifacts (`KernelBenchIR/level{1,2}/*.fxir.json`)
-are vendored so a fresh clone builds immediately; they can be regenerated from
-the vendored KernelBench problems with
-`.venv/bin/python scripts/analyze_kernelbench.py --levels 1 2`.
+The controller extracts each problem's FX graph into `KernelBenchIR/` and
+prepares its Lean spec on demand. The four handwritten reduction specs and
+their metadata are checked in. Their FX graphs are generated on demand too.
 
 ## Running the campaign
 
-The production sweep runs both paper models sequentially over the 30
-compiled-spec problems (KernelBench levels 1 and 2), exactly as in the paper:
+The production sweep runs both models sequentially over the 30 KernelBench
+problems listed in [the production manifest](scripts/production-problems.json).
+Each run prepares the specs as needed.
 
 ```bash
 bash scripts/run-production.sh                     # foreground
@@ -85,7 +78,7 @@ Outputs, per model, under the `prod` experiment namespace:
 - `KernelValidation/proving-environment/<model-tag>/prod/` — the generated
   per-round Lean proving environments.
 
-Figures and tables from the paper are regenerated from the logs with:
+To generate figures and tables from a run’s logs, use the plotting script.
 
 ```bash
 .venv/bin/python scripts/generate-plots.py         # writes reports/campaign_paper/
@@ -165,8 +158,8 @@ invokes a model.
 |---|---|
 | `TorchLean/` | vendored TorchLean (the PyTorch denotational semantics used as the trusted reference) |
 | `KernelValidation/` | fx import, `Float32` context, opaque intrinsics, indexed specs |
-| `KernelValidationSpecs/` | generated per-problem spec modules with `graph_denotes_spec` proofs |
-| `KernelBenchIR/` | vendored fx IR artifacts for the 30 campaign problems (regenerable) |
+| `KernelValidationSpecs/` | handwritten reduction specs and locally generated spec modules |
+| `KernelBenchIR/` | locally generated FX graphs |
 | `KernelBench/` | vendored problem set |
 | `translator/` | deterministic CUDA→Velvet-Lean translator (+ docs) |
 | `velvet433/` | Lean-4.33 Velvet + Loom forks (proof automation for the translated kernels) |

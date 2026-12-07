@@ -3,9 +3,16 @@
 cuda/.lake
 **/*.olean
 .venv/
-# fx IR artifacts are regenerable (scripts/analyze_kernelbench.py); the 30
-# campaign problems' artifacts are force-added so a fresh clone builds.
-KernelBenchIR/**
+# Generated benchmark inputs and specs. Handwritten reduction specs and
+# their sidecars are maintained as harness source.
+/KernelBenchIR/
+/KernelValidationSpecs/Level*/S*.lean
+/KernelValidationSpecs/Level*/S*.json
+!/KernelValidationSpecs/Level1/S23_Softmax.*
+!/KernelValidationSpecs/Level1/S37_FrobeniusNorm_.*
+!/KernelValidationSpecs/Level1/S38_L1Norm_.*
+!/KernelValidationSpecs/Level1/S39_L2Norm_.*
+/production.out
 
 # campaign artifacts (append-only experiment data; archived on disk, not in git)
 logging/

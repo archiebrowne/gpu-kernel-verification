@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run-production.sh -- run the FULL campaign (every compiled spec, KernelBench
+# run-production.sh -- run the production benchmark manifest (KernelBench
 # levels 1 and 2) across a fixed roster of models, sequentially and
 # autonomously: one model's failure never blocks the next.
 #
@@ -31,17 +31,9 @@ MODELS=(
 )
 
 EXPERIMENT="prod"
-LEVELS="1 2"
+MANIFEST="scripts/production-problems.json"
 PROVER_BUDGET=300
 TIMELINE="logging/timeline.log"
-
-# Run ONLY the problems with compiled spec modules (KernelValidationSpecs
-# sidecars) — not the whole KernelBench level (which would burn an
-# fx-extraction + spec-generation attempt on ~170 unsupported problems per
-# model before skipping them).
-PROBLEMS=$(ls KernelValidationSpecs/Level*/S*.json \
-             | sed 's|.*/S||; s|\.json$||' | sort -u | tr '\n' ' ')
-echo "compiled-spec problems: $(echo $PROBLEMS | wc -w)"
 
 ts() { date -u +%Y-%m-%dT%H:%M:%S%z; }
 tl() {
@@ -49,7 +41,7 @@ tl() {
   echo "$(ts) [production] $*" | tee -a "$TIMELINE"
 }
 
-tl "PRODUCTION SWEEP START: ${#MODELS[@]} models, levels $LEVELS, experiment $EXPERIMENT"
+tl "PRODUCTION SWEEP START: ${#MODELS[@]} models, manifest $MANIFEST, experiment $EXPERIMENT"
 SWEEP_T0=$(date +%s)
 
 START_TAG="${1:-}"
@@ -67,7 +59,7 @@ for entry in "${MODELS[@]}"; do
   T0=$(date +%s)
   python3 scripts/run-campaign.py \
       --model "$model" --model-tag "$tag" --experiment "$EXPERIMENT" \
-      --levels $LEVELS --problems $PROBLEMS \
+      --manifest "$MANIFEST" \
       --prover-budget "$PROVER_BUDGET" \
       --timeline "$TIMELINE" < /dev/null
   rc=$?
