@@ -1,4 +1,4 @@
-# KernelValidation
+# GPU Kernel Verification
 
 Code for **“Proving LLM-Generated GPU Kernels Correct and Safe: Floating-Point
 Verification in Lean and VerCors”** (Accepted at the NeurIPS 2026
