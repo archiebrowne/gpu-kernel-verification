@@ -1,19 +1,14 @@
 # KernelValidation
 
 Code for **“Proving LLM-Generated GPU Kernels Correct and Safe: Floating-Point
-Verification in Lean and VerCors”** (anonymous submission to the NeurIPS 2026
-Workshop on AI for Verifiable Coding; author details withheld for double-blind
-review).
+Verification in Lean and VerCors”** (Accepted at the NeurIPS 2026
+Workshop on AI for Verifiable Coding, Atlanta 2026).
 
-The repository is a deterministic experiment harness measuring an LLM's
-ability to generate CUDA kernels that are **both** semantically equivalent to
-their PyTorch reference (Lean 4, machine-checked, over genuine IEEE-754
-`Float32`) **and** thread/memory safe (VerCors). A deterministic campaign
-controller owns the whole workflow; models only ever write candidate kernels
-and repair proofs in caged workspaces. **See [CAMPAIGN.md](CAMPAIGN.md) for
-the trust architecture and the full campaign runbook.**
+An agentic pipeline tests both the semantic validity and safety of LLM written CUDA kernels. Lean is used to check semantic equivalence, where we can reason over `Float`, and VerCors is used to check for thread-safety. The image below describes the pipeline at a high level. To learn more, see the paper: https://arxiv.org/abs/2610.24548
 
 ![GPU kernel verification pipeline from a PyTorch specification through CUDA generation, Lean proofs, and VerCors safety checks](docs/pipeline.png)
+
+To reproduce the experiments yourself, follow the instructions below. 
 
 ## Requirements
 
