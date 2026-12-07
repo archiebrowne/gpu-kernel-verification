@@ -1,8 +1,9 @@
 # GPU Kernel Verification
 
-Code for **“Proving LLM-Generated GPU Kernels Correct and Safe: Floating-Point
-Verification in Lean and VerCors”** (Accepted at the NeurIPS 2026
-Workshop on AI for Verifiable Coding, Atlanta 2026).
+Code for: **“Proving LLM-Generated GPU Kernels Correct and Safe: Floating-Point
+Verification in Lean and VerCors”** - _Archibald Browne, Eugene Lee, Cristopher Salvi_
+
+(Accepted at the NeurIPS 2026 Workshop on AI for Verifiable Coding, Atlanta 2026).
 
 An agentic pipeline tests both the semantic validity and safety of LLM written CUDA kernels. Lean is used to check semantic equivalence, where we can reason over `Float`, and VerCors is used to check for thread-safety. The image below describes the pipeline at a high level. To learn more, see the paper: https://arxiv.org/abs/2610.24548
 
